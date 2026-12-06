@@ -33,6 +33,11 @@ public class GTSTrafficArmConfig extends GTSConfig<GTSConfig.GTSTexture> {
     private boolean drawStartPrimary = true;
 
     /**
+     * ノーマルオブジェクトを設置できないレベルの長さである場合、それでもendObjectsの描画を絶対に行うか
+     */
+    private boolean drawEndPrimary = false;
+
+    /**
      * endObjectのPosition
      */
     private float[] endObjectPosition = new float[3];
@@ -85,6 +90,14 @@ public class GTSTrafficArmConfig extends GTSConfig<GTSConfig.GTSTexture> {
 
     public void setDrawStartPrimary(boolean drawStartPrimary) {
         this.drawStartPrimary = drawStartPrimary;
+    }
+
+    public boolean isDrawEndPrimary() {
+        return drawEndPrimary;
+    }
+
+    public void setDrawEndPrimary(boolean drawEndPrimary) {
+        this.drawEndPrimary = drawEndPrimary;
     }
 
     public float[] getEdgeObjectPosition() {

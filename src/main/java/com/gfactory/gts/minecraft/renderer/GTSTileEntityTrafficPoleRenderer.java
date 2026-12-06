@@ -120,8 +120,8 @@ public class GTSTileEntityTrafficPoleRenderer extends GTSTileEntityRenderer<GTST
                 }
             }
 
-            // 最後を描画する（ただし、全体がsize未満の長さの場合は描かない）
-            if (length > armConfig.getSize() && baseLength >= 0) {
+            // 最後を描画する（ただし、必ず描く設定がなく全体がsize未満の長さの場合は描かない）
+            if (armConfig.isDrawEndPrimary() || length > armConfig.getSize() && baseLength >= 0) {
                 GlStateManager.popMatrix();
                 GlStateManager.pushMatrix();
                 GlStateManager.rotate(-90, 0, 1, 0);
