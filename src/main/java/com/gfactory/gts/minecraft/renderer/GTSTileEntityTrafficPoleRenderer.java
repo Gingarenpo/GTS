@@ -120,19 +120,21 @@ public class GTSTileEntityTrafficPoleRenderer extends GTSTileEntityRenderer<GTST
                 }
             }
 
-            // 最後を描画する
-            GlStateManager.popMatrix();
-            GlStateManager.pushMatrix();
-            GlStateManager.rotate(-90, 0, 1, 0);
-            GlStateManager.rotate((float)yaw, 0, 1, 0);
-            GlStateManager.rotate((float)pitch, 1, 0, 0);
+            // 最後を描画する（ただし、全体がsize未満の長さの場合は描かない）
+            if (length > armConfig.getSize() && baseLength >= 0) {
+                GlStateManager.popMatrix();
+                GlStateManager.pushMatrix();
+                GlStateManager.rotate(-90, 0, 1, 0);
+                GlStateManager.rotate((float)yaw, 0, 1, 0);
+                GlStateManager.rotate((float)pitch, 1, 0, 0);
 
-            // 先っぽまで移動するのでlength - size / 2する
-            GlStateManager.translate(length - armConfig.getSize() / 2f, 0, 0);
-            GlStateManager.translate(armConfig.getEndObjectPosition()[0], armConfig.getEndObjectPosition()[1], armConfig.getEndObjectPosition()[2]);
+                // 先っぽまで移動するのでlength - size / 2する
+                GlStateManager.translate(length - armConfig.getSize() / 2f, 0, 0);
+                GlStateManager.translate(armConfig.getEndObjectPosition()[0], armConfig.getEndObjectPosition()[1], armConfig.getEndObjectPosition()[2]);
 
-            for (MQOObject o: armModel.getObjects()) {
-                if (armConfig.getEndObjects().contains(o.getName())) o.draw();
+                for (MQOObject o: armModel.getObjects()) {
+                    if (armConfig.getEndObjects().contains(o.getName())) o.draw();
+                }
             }
 
             // 取り出して元に戻す

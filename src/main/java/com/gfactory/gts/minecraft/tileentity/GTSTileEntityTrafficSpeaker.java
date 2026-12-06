@@ -44,6 +44,7 @@ public class GTSTileEntityTrafficSpeaker extends GTSTileEntity<GTSTrafficSpeaker
 
     public void playSound(GTSTrafficLightConfig.GTSTrafficLightPattern pattern) {
         // objects野中で最初に見つかったものを流す
+        boolean flag = false;
         for (String obj: pattern.getObjects()) {
             if (this.getConfig().getSounds().containsKey(obj)) {
                 this.playingSoundKey = obj;
@@ -51,8 +52,13 @@ public class GTSTileEntityTrafficSpeaker extends GTSTileEntity<GTSTrafficSpeaker
                 if (!world.isRemote) {
                     world.notifyBlockUpdate(pos, world.getBlockState(pos), world.getBlockState(pos), 3);
                 }
+                flag = true;
                 break;
             }
+        }
+        //　反映されない場合フェールセーフで停止する
+        if (!flag) {
+            this.stopSound();
         }
         this.markDirty();
 
@@ -106,6 +112,11 @@ public class GTSTileEntityTrafficSpeaker extends GTSTileEntity<GTSTrafficSpeaker
         if (compound.hasKey("gts_playing_sound")) {
             this.playingSoundKey = compound.getString("gts_playing_sound");
         }
+
+        // チャンネル名
+        if (compound.hasKey("gts_channel")) {
+            this.channel = compound.getString("gts_channel");
+        }
     }
 
     @Override
@@ -126,6 +137,9 @@ public class GTSTileEntityTrafficSpeaker extends GTSTileEntity<GTSTrafficSpeaker
         else {
             compound.removeTag("gts_playing_sound");
         }
+
+        // チャンネル名
+        compound.setString("gts_channel", this.channel);
         return compound;
     }
 
