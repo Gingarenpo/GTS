@@ -19,9 +19,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 
-public class GTSBlockTrafficContoller extends GTSBlock<GTSTileEntityTrafficController> {
+public class GTSBlockTrafficController extends GTSBlock<GTSTileEntityTrafficController> {
 
-    public GTSBlockTrafficContoller() {
+    public GTSBlockTrafficController() {
         super(GTSTileEntityTrafficController.class);
         this.setRegistryName("traffic_controller");
         this.setUnlocalizedName("traffic_controller");

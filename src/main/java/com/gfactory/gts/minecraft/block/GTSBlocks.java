@@ -27,7 +27,7 @@ public class GTSBlocks {
     /**
      * 交通信号制御機
      */
-    public static final GTSBlockTrafficContoller TRAFFIC_CONTROLLER = new GTSBlockTrafficContoller();
+    public static final GTSBlockTrafficController TRAFFIC_CONTROLLER = new GTSBlockTrafficController();
     public static final Item ITEM_TRAFFIC_CONTROLLER = new ItemBlock(TRAFFIC_CONTROLLER).setRegistryName(TRAFFIC_CONTROLLER.getRegistryName());
 
     /**
