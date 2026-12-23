@@ -11,12 +11,14 @@ gts.message.pack_search.error.zip=Cannot open %1$s. Is it a valid GTS pack?
 gts.message.pack_search.error.empty=%1$s is empty. It seems it is broken.
 gts.message.pack_load.start=Loading %1$s...
 gts.message.find.class=Found child class: %1$s
+gts.message.pack_load_complete=Loaded %1$s .
 
 # 読み込み関連
 gts.warning.nbt_cannot_load=NBT Warning: The %1$s name "%2$s" cannot loaded. It will be steel dummy.
 gts.warning.texture_cannot_load=Texture Warning: "%1$s" cannot loaded. Ignore, do not render it.
 gts.warning.model_cannot_load=Model Warning: "%1$s" cannot loaded. Ignore, do not render it.
 gts.warning.pack_is_invalid=Pack Warning: "%1$s" is invalid config. It will be steel dummy.
+gts.warning.pack_not_found=パック警告: 「%1$s」はリロード時に発見できなかったため、これを使用している箇所はダミーモデルに置き換えます。
 
 # チャット画面に出すメッセージ関連
 gts.message.chat.selected=%1$s Selected.
@@ -44,6 +46,7 @@ gts.exception.script_engine.eval=Cannot run script -> %1$s
 gts.exception.script_engine.io=Cannot read script file
 gts.exception.texture.create=Cannot create texture -> %1$s
 gts.exception.pack_load.config=Cannot load config! -> %1$s
+
 
 # マイクラワールド内翻訳関連
 tile.traffic_light.name=Trafic Light

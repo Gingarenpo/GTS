@@ -234,7 +234,16 @@ public abstract class GTSTileEntity<T extends GTSConfig> extends TileEntity {
     }
 
     public void setPack(GTSPack pack) {
+        System.out.println(pack);
         this.pack = pack;
+        for (GTSConfig c: pack.getConfigs().values()) {
+            if (c.getId().equals(this.config.getId())) {
+                this.config = (T) c;
+            }
+            return;
+        }
+        GTS.LOGGER.warn("Config is not found! It steels dummy.");
+        this.setDummy();
     }
 
     public double getPosX() {

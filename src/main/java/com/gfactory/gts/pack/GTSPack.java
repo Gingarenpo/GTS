@@ -612,4 +612,22 @@ public class GTSPack {
     public HashMap<String, ResourceLocation> getSoundLocations() {
         return soundLocations;
     }
+
+    /**
+     * このパックの使用を終了し、保持しているデータを消去する
+     * DynamicTextureなどの処理はここではできない
+     */
+    public void dispose() {
+        bindTextures.clear();
+
+        resizedModels.clear();
+        models.clear();
+
+        textures.clear();
+        sounds.clear();
+        soundLocations.clear();
+        soundEvents.clear();
+        configs.clear();
+        metas.clear();
+    }
 }

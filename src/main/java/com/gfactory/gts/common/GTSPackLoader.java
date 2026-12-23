@@ -161,6 +161,7 @@ public class GTSPackLoader {
                 // 2-X: ZIPファイルとして不正なもの、壊れているものである場合、その旨をログに出力して続行
                 GTS.LOGGER.error(GTSI18n.i18n("gts.message.pack_search.error.zip", f.getName()));
             }
+            sender.sendMessage(new TextComponentTranslation("gts.message.pack_load_complete", f.getName()));
         }
 
         // オーディオの登録……はリロード先で行う（落ちる）
