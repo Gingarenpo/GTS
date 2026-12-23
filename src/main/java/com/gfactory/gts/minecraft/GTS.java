@@ -45,7 +45,7 @@ public class GTS {
     /**
      * Modのバージョン
      */
-    public static final String VERSION = "2.0-alpha5";
+    public static final String VERSION = "@VERSION@";
 
     /**
      * GTS Logger

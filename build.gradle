@@ -29,10 +29,27 @@ minecraft {
     version = "1.12.2-14.23.5.2821"  // ✅ 安定版
     runDir = "run"
     mappings = "snapshot_20171003"
+
+    replace "@VERSION@", project.gts_version
+    replaceIn "GTS.java"
 }
 
 dependencies {
     compile 'io.github.classgraph:classgraph:4.8.104'
+}
+
+processResources {
+    inputs.property "version", project.gts_version
+    inputs.property "mcversion", project.minecraft.version
+
+    from(sourceSets.main.resources.srcDirs) {
+        include "mcmod.info"
+
+        expand(
+                "version": project.gts_version,
+                "mcversion": project.minecraft.version
+        )
+    }
 }
 
 jar {
